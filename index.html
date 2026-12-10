@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pink Girl Inspo</title>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --card-bg: #fff5f8;
+      --card-hover: #fce7ef;
+      --dark-pink: #c2185b;
+      --dark-pink-hover: #9c1148;
+      --text-black: #111827;
+      --text-muted: #4b5563;
+      --border-color: #f3c6d8;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fdf2f6;
+      color: var(--text-black);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Mobile Container Setup */
+    .app-viewport {
+      width: 100%;
+      max-width: 720px;
+      height: 100vh;
+      max-height: 900px;
+      background-color: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(194, 24, 91, 0.12);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    @media (min-width: 500px) {
+      .app-viewport {
+        border-radius: 28px;
+        height: 92vh;
+      }
+    }
+
+    /* Header */
+    header {
+      background-color: var(--bg-white);
+      padding: 16px;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark-pink);
+      letter-spacing: 0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cart-btn {
+      position: relative;
+      background-color: var(--card-bg);
+      border: 1px solid var(--dark-pink);
+      color: var(--dark-pink);
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Scrollable Content Area */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      padding-bottom: 32px;
+      background-color: var(--bg-white);
+    }
+
+    /* Views Logic */
+    .view-page {
+      display: none;
+    }
+
+    .view-page.active {
+      display: block;
+    }
+
+    /* Card & Components */
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .pink-heading {
+      color: var(--dark-pink);
+      font-weight: 800;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--dark-pink);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--dark-pink-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-white);
+      border: 1px solid var(--dark-pink);
+      color: var(--dark-pink);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--card-hover);
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--dark-pink);
+      margin-bottom: 6px;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-white);
+      color: var(--text-black);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      border-color: var(--dark-pink);
+    }
+
+    /* Size Selector Pills */
+    .size-options {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .size-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-white);
+      color: var(--text-black);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .size-btn.selected {
+      background-color: var(--dark-pink);
+      color: #ffffff;
+      border-color: var(--dark-pink);
+    }
+
+    /* Quantity Control */
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--dark-pink);
+      background: var(--bg-white);
+      color: var(--dark-pink);
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .product-card {
+      background-color: var(--card-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background-color: #fce7ef;
+    }
+
+    .product-info {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark-pink);
+      margin-bottom: 4px;
+    }
+
+    .product-sizes-hint {
+      font-size: 0.75rem;
+      color: var(--text-black);
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-size: 1rem;
+      color: var(--dark-pink);
+      font-weight: 800;
+      margin-top: auto;
+    }
+
+    .search-bar-container {
+      margin-bottom: 14px;
+    }
+
+    .helper-note {
+      font-size: 0.8rem;
+      color: var(--text-black);
+      line-height: 1.4;
+      background: var(--bg-white);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--dark-pink);
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-viewport">
+  <!-- Header -->
+  <header>
+    <div class="brand-title" onclick="showView('browse')" style="cursor:pointer;">
+      <i data-lucide="sparkles" style="color: var(--dark-pink)"></i>
+      Pink Girl Inspo
+    </div>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="openCart()">
+        <i data-lucide="shopping-bag" style="width:16px; height:16px;"></i>
+        <span id="cart-count-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Scrollable Main Content -->
+  <div class="main-content">
+
+    <!-- VIEW 1: BROWSE STORE ITEMS -->
+    <div id="view-browse" class="view-page active">
+      <div class="search-bar-container">
+        <div class="input-group" style="margin:0;">
+          <input type="text" id="search-input" placeholder="Search outfits, sets, dresses..." oninput="renderProducts()">
+        </div>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--text-black); margin-bottom: 12px;">
+        Tap an item below to choose your size (<strong style="color:var(--dark-pink);">S / M / L / XL</strong>), colour, and quantity.
+      </p>
+
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+
+    <!-- VIEW 2: PRODUCT DETAILS (SIZE, COLOUR & QUANTITY SELECTOR) -->
+    <div id="view-product-details" class="view-page">
+      <button class="btn-secondary" onclick="showView('browse')" style="padding:6px 12px; margin-bottom:12px;">
+        <i data-lucide="arrow-left" style="width:16px;"></i> Back to Shop
+      </button>
+      <div id="product-detail-container"></div>
+    </div>
+
+    <!-- VIEW 3: BAG, TOTAL CALCULATOR & BUYER ORDER DETAILS -->
+    <div id="view-cart" class="view-page">
+      <button class="btn-secondary" onclick="showView('browse')" style="padding:6px 12px; margin-bottom:12px;">
+        <i data-lucide="arrow-left" style="width:16px;"></i> Continue Shopping
+      </button>
+      
+      <h2 class="pink-heading" style="margin-bottom: 10px;">Your Order Bag</h2>
+      <div id="cart-items-container"></div>
+
+      <!-- Buyer Details & Delivery Form -->
+      <div id="buyer-details-section" style="display:none;">
+        <div class="card">
+          <h3 class="pink-heading" style="margin-bottom: 6px;">Buyer & Delivery Details</h3>
+          <p class="helper-note">
+            No payment is taken on this site. Enter your details below to calculate your full total and email your order so we can send you banking/account details.
+          </p>
+
+          <div class="input-group">
+            <label for="buyer-name">Full Name *</label>
+            <input type="text" id="buyer-name" placeholder="Enter your name and surname" required>
+          </div>
+
+          <div class="input-group">
+            <label for="buyer-phone">Contact Number (WhatsApp / Call) *</label>
+            <input type="tel" id="buyer-phone" placeholder="e.g. 071 234 5678" required>
+          </div>
+
+          <div class="input-group">
+            <label for="delivery-method">Delivery Method *</label>
+            <select id="delivery-method" onchange="toggleDeliveryFields()">
+              <option value="Paxi">Paxi (PEP Store)</option>
+              <option value="Courier">Courier</option>
+            </select>
+          </div>
+
+          <div class="input-group" id="paxi-code-group">
+            <label for="paxi-code" id="paxi-code-label">Paxi Point Code *</label>
+            <input type="text" id="paxi-code" placeholder="e.g. P1234 (PEP Store Code)" required>
+          </div>
+
+          <div class="input-group">
+            <label for="delivery-price" id="delivery-price-label">Paxi Package Price (R) *</label>
+            <input type="number" id="delivery-price" min="0" step="1" value="60" placeholder="e.g. 60 or 110" oninput="updateGrandTotal()" required>
+            <small style="color: var(--text-black); font-size: 0.75rem; display:block; margin-top:4px;">
+              Enter the Paxi / Courier bag price you are using so it adds to your total.
+            </small>
+          </div>
+        </div>
+
+        <!-- Total Summary Card -->
+        <div class="card" id="cart-summary-container"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. STORE OWNER SETTINGS - EDIT YOUR EMAIL & PRODUCTS HERE
+  // =========================================================================
+  const SELLER_EMAILS = [
+    "tebelloprecious006@gmail.com",
+    "moagikelebogile778@gmail.com",
+    "sekgoropokarabo@gmail.com"
+  ];
+
+  const STORE_PRODUCTS = [
+    {
+      id: '1',
+      title: 'Slaydiva Dress',
+      price: 130,
+      image: 'https://i.postimg.cc/1nRJs5gq/726bd864-e9cb-40c2-a4f8-0d674b31a7b0.jpg',
+      colors: ['Red'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '2',
+      title: 'Mini dress',
+      price: 100,
+      image: 'https://i.postimg.cc/cKwVrH4J/7b128b09-d4a8-4319-a2e1-4cf32d3fb311.jpg',
+      colors: ['Red'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '3',
+      title: 'Headphones',
+      price: 140,
+      image: 'https://i.postimg.cc/m1tj1Xy4/IMG-6965.jpg',
+      colors: ['Blue'],
+      description: 'Available in pink, white, black.'
+    },
+    {
+      id: '4',
+      title: 'Mini dress 4',
+      price: 100,
+      image: 'https://i.postimg.cc/1VfBVCrZ/IMG-6966.jpg',
+      colors: ['Orange', 'Black', 'Brown', 'Purple'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '5',
+      title: 'Hat',
+      price: 45,
+      image: 'https://i.postimg.cc/4HmPHLQR/IMG-6967.jpg',
+      colors: ['White', 'Grey', 'Black', 'Brown'],
+      description: 'Available in colours shown.'
+    },
+    {
+      id: '6',
+      title: 'Slayvida dress',
+      price: 130,
+      image: 'https://i.postimg.cc/BPXpPYB9/IMG-6969.jpg',
+      colors: ['Red', 'Green', 'Pink', 'Blue', 'Black'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '7',
+      title: 'Tight dress',
+      price: 90,
+      image: 'https://i.postimg.cc/0KbnKW0g/IMG-6970.jpg',
+      colors: ['Red', 'Green', 'Pink', 'Blue', 'Black', 'Purple'],
+      description: 'Available colours shown & in S, M, L, XL.'
+    },
+    {
+      id: '8',
+      title: 'Mini dress 2',
+      price: 100,
+      image: 'https://i.postimg.cc/5Q6gQ7qG/IMG-6975.jpg',
+      colors: ['Red', 'Green', 'Pink', 'Blue', 'Black', 'White', 'Brown'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '9',
+      title: 'Mini dress 4',
+      price: 100,
+      image: 'https://i.postimg.cc/fSJCS2jP/IMG-6976.jpg',
+      colors: ['Red', 'Brown', 'Blue', 'Black'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '10',
+      title: 'Mini dress 3',
+      price: 100,
+      image: 'https://i.postimg.cc/n9C29RYw/IMG-6978.jpg',
+      colors: ['Red', 'Green', 'White', 'Black'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '11',
+      title: 'Crop tops',
+      price: 180,
+      image: 'https://i.postimg.cc/y3kj3QXp/IMG-6979.jpg',
+      colors: ['Pink', 'Brown', 'Light brown', 'White', 'Black'],
+      description: 'Any 3. Available in S, M, L, XL.'
+    },
+    {
+      id: '12',
+      title: 'Headphones',
+      price: 140,
+      image: 'https://i.postimg.cc/Cnz7nPHJ/IMG-6981.jpg',
+      colors: ['Pink', 'Brown', 'Green', 'White', 'Black'],
+      description: 'Available.'
+    },
+    {
+      id: '13',
+      title: 'Long skirt blue',
+      price: 100,
+      image: 'https://i.postimg.cc/7Jf9JsM1/IMG-6982.jpg',
+      colors: ['Blue'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '14',
+      title: 'Leather jackets',
+      price: 350,
+      image: 'https://i.postimg.cc/H8Vz8Z4t/IMG-6983.jpg',
+      colors: ['Brown', 'Red', 'Black'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '15',
+      title: 'Hand bags front view',
+      price: 100,
+      image: 'https://i.postimg.cc/hQfsQybb/IMG-6984.jpg',
+      colors: ['Brown', 'White', 'Black'],
+      description: 'Available.'
+    },
+    {
+      id: '16',
+      title: 'Hand bags',
+      price: 100,
+      image: 'https://i.postimg.cc/RJNdJsQ7/IMG-6985.jpg',
+      colors: ['Brown', 'White', 'Black'],
+      description: 'Available.'
+    },
+    {
+      id: '17',
+      title: 'Long dress',
+      price: 120,
+      image: 'https://i.postimg.cc/Q96StG54/IMG-6986.jpg',
+      colors: ['Brown', 'Red', 'Black', 'Pink'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '18',
+      title: 'Formal dress',
+      price: 100,
+      image: 'https://i.postimg.cc/tZrDTQPB/IMG-6987.jpg',
+      colors: ['Blue', 'Red', 'Black', 'Pink'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '19',
+      title: 'Floral dress',
+      price: 100,
+      image: 'https://i.postimg.cc/9Rx1M5TJ/IMG-6988.jpg',
+      colors: ['Yellow', 'Black', 'White'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '20',
+      title: 'Formal long dress',
+      price: 100,
+      image: 'https://i.postimg.cc/0MtZQRmZ/IMG-6989.jpg',
+      colors: ['Brown', 'Red', 'Black', 'Green'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '21',
+      title: 'Long pleated skirts',
+      price: 150,
+      image: 'https://i.postimg.cc/ftH5LnXf/IMG-6991.jpg',
+      colors: ['Brown', 'Red', 'Black', 'Pink', 'Navy'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '22',
+      title: 'Frontal black',
+      price: 500,
+      image: 'IMG_6993.JPG',
+      colors: ['Black'],
+      description: 'Available in 14".'
+    },
+    {
+      id: '23',
+      title: 'Frontal brown',
+      price: 400,
+      image: 'IMG_6994.JPG',
+      colors: ['Brown'],
+      description: 'Available in 10".'
+    },
+    {
+      id: '24',
+      title: 'Curl frontal',
+      price: 500,
+      image: 'IMG_6995.JPG',
+      colors: ['Black'],
+      description: 'Available 10".'
+    },
+    {
+      id: '25',
+      title: 'Frontal black',
+      price: 400,
+      image: 'IMG_6996.JPG',
+      colors: ['Black'],
+      description: 'Available 12".'
+    },
+    {
+      id: '26',
+      title: 'Big handbag',
+      price: 150,
+      image: 'https://i.postimg.cc/Vr746QM9/IMG-6999.jpg',
+      colors: ['Brown'],
+      description: 'Available.'
+    },
+    {
+      id: '27',
+      title: 'Mini dress',
+      price: 100,
+      image: 'https://i.postimg.cc/hzCMjWxV/IMG-7001.jpg',
+      colors: ['Blue', 'Red', 'Black', 'Pink', 'Beige'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '28',
+      title: 'Big handbag',
+      price: 150,
+      image: 'https://i.postimg.cc/7GBX687z/IMG-7002.jpg',
+      colors: ['Brown', 'White', 'Black', 'Pink', 'Light brown'],
+      description: 'Available.'
+    },
+    {
+      id: '29',
+      title: '1.8" Tripod',
+      price: 120,
+      image: 'https://i.postimg.cc/YGX89KgL/IMG-7003.jpg',
+      colors: ['Black'],
+      description: 'Available.'
+    },
+    {
+      id: '30',
+      title: 'Leggings',
+      price: 150,
+      image: 'https://i.postimg.cc/R6PGF5fq/IMG-7004.jpg',
+      colors: ['Blue', 'Red', 'Black', 'Brown', 'Grey'],
+      description: 'Take any 3 for 150. Available in S, M, L, XL.'
+    },
+    {
+      id: '31',
+      title: 'Floral shirt',
+      price: 0,
+      image: 'IMG_E6947.JPG',
+      colors: ['Brown'],
+      description: 'Available in S, M, L, XL. Coming soon.'
+    },
+    {
+      id: '32',
+      title: 'Long skirt brown',
+      price: 90,
+      image: 'https://i.postimg.cc/dZL6ZHjw/IMG-6954.jpg',
+      colors: ['Brown'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '33',
+      title: 'Long skirt light br',
+      price: 100,
+      image: 'https://i.postimg.cc/tnYknSN9/IMG-6955.jpg',
+      colors: ['Light brown'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '34',
+      title: 'Mini dress',
+      price: 100,
+      image: 'https://i.postimg.cc/R6CX4V3q/b27a59bf-e586-4b37-8e8f-eb9a99f2c600.jpg',
+      colors: ['Brown'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '35',
+      title: 'Frontal black',
+      price: 400,
+      image: 'IMG_E6996.JPG',
+      colors: ['Black'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '36',
+      title: 'Leather jacket',
+      price: 350,
+      image: 'https://i.postimg.cc/JDTKnVJy/IMG-7010.jpg',
+      colors: ['Red', 'Black', 'Brown'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '37',
+      title: 'Long pleated skirts',
+      price: 150,
+      image: 'https://i.postimg.cc/FdFDNsfJ/5d159625-425f-496f-a864-17a8e9a69cc5.jpg',
+      colors: ['Brown', 'Red', 'Black', 'Pink', 'Navy'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '38',
+      title: 'Big fancy bottles',
+      price: 40,
+      image: 'https://i.postimg.cc/tnY9NF2F/IMG-7150.png',
+      colors: ['Blue', 'Red', 'Black', 'Pink', 'White', 'Purple'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '39',
+      title: 'Small fancy bottles',
+      price: 30,
+      image: 'https://i.postimg.cc/dZLJjG4V/IMG-7151.png',
+      colors: ['Blue', 'Red', 'Black', 'Pink', 'White', 'Purple'],
+      description: 'Available in S, M, L, XL.'
+    },
+    {
+      id: '40',
+      title: 'V Small bag',
+      price: 90,
+      image: 'https://i.postimg.cc/bSsq9139/IMG-7148.jpg',
+      colors: ['Brown'],
+      description: 'Available.'
+    },
+    {
+      id: '41',
+      title: 'V Small bag',
+      price: 90,
+      image: 'https://i.postimg.cc/K3RmDtJr/IMG-7149.jpg',
+      colors: ['Coffee'],
+      description: 'Available.'
+    },
+    {
+      id: '42',
+      title: 'V Small bag',
+      price: 90,
+      image: 'https://i.postimg.cc/xXr9LJH9/IMG-7097.jpg',
+      colors: ['Pink'],
+      description: 'Available.'
+    },
+    {
+      id: '43',
+      title: 'Moonsky handbag',
+      price: 95,
+      image: 'https://i.postimg.cc/Cnzwsbm7/IMG-7147.jpg',
+      colors: ['Black 1'],
+      description: 'Available.'
+    },
+    {
+      id: '44',
+      title: 'Moonsky handbag',
+      price: 95,
+      image: 'https://i.postimg.cc/DmZfhKnJ/IMG-7107.jpg',
+      colors: ['Black 2'],
+      description: 'Available.'
+    },
+    {
+      id: '45',
+      title: 'Moonsky handbag',
+      price: 95,
+      image: 'https://i.postimg.cc/s1NjD0gB/IMG-7109.jpg',
+      colors: ['Black 3'],
+      description: 'Available.'
+    },
+    {
+      id: '46',
+      title: 'V Bag handbag',
+      price: 95,
+      image: 'https://i.postimg.cc/mh5L26gY/IMG-7104.jpg',
+      colors: ['Black 4'],
+      description: 'Available.'
+    },
+    {
+      id: '47',
+      title: 'Small handbag',
+      price: 95,
+      image: 'https://i.postimg.cc/NLzsfPj8/IMG-7103.jpg',
+      colors: ['Brown'],
+      description: 'Available.'
+    },
+    {
+      id: '48',
+      title: 'V Small hangbags',
+      price: 95,
+      image: 'https://i.postimg.cc/kBRnVF2y/IMG-7102.jpg',
+      colors: ['Brown', 'Coffee', 'Pink'],
+      description: 'Available in S, M, L, XL.'
+    }
+  ];
+  // =========================================================================
+
+  let state = {
+    products: STORE_PRODUCTS,
+    cart: JSON.parse(localStorage.getItem('ppgi_cart')) || [],
+    selectedSize: 'S',
+    selectedColor: 'Standard',
+    selectedQty: 1
+  };
+
+  function saveCart() {
+    localStorage.setItem('ppgi_cart', JSON.stringify(state.cart));
+    updateCartBadge();
+  }
+
+  function updateCartBadge() {
+    const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cart-count-badge').textContent = totalItems;
+  }
+
+  // Navigation
+  function showView(viewId) {
+    document.querySelectorAll('.view-page').forEach(el => el.classList.remove('active'));
+    document.getElementById(`view-${viewId}`).classList.add('active');
+    
+    if (viewId === 'browse') renderProducts();
+    if (viewId === 'cart') renderCart();
+  }
+
+  // Render Storefront Items
+  function renderProducts() {
+    const grid = document.getElementById('product-grid');
+    const searchVal = (document.getElementById('search-input')?.value || '').toLowerCase();
+    
+    const filtered = state.products.filter(p => 
+      p.title.toLowerCase().includes(searchVal) || 
+      p.description.toLowerCase().includes(searchVal)
+    );
+
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card" onclick="openProductDetails('${p.id}')">
+        <img src="${p.image}" class="product-img" alt="${p.title}">
+        <div class="product-info">
+          <div class="product-title">${p.title}</div>
+          <div class="product-sizes-hint">Sizes: S / M / L / XL</div>
+          <div class="product-price">R ${p.price.toFixed(2)}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Item Selection Page (Size, Colour & Quantity)
+  function openProductDetails(id) {
+    const prod = state.products.find(p => p.id === id);
+    if (!prod) return;
+
+    const productColors = prod.colors && prod.colors.length ? prod.colors : ['Standard'];
+    state.selectedSize = 'S';
+    state.selectedColor = productColors[0];
+    state.selectedQty = 1;
+
+    const container = document.getElementById('product-detail-container');
+    container.innerHTML = `
+      <div class="card" style="padding:0; overflow:hidden;">
+        <img src="${prod.image}" alt="${prod.title}" style="width:100%; height:480px; object-fit:contain; background-color:#fff5f8; border-radius:12px; display:block;">
+        <div style="padding:16px;">
+          <h2 class="pink-heading">${prod.title}</h2>
+          <h3 class="pink-heading" style="margin: 6px 0 12px 0; font-size:1.2rem;">R ${prod.price.toFixed(2)}</h3>
+          
+          <p style="font-size:0.88rem; color:var(--text-black); line-height:1.45; margin-bottom:16px;">
+            ${prod.description}
+          </p>
+
+          <!-- Choose Size -->
+          <div class="input-group">
+            <label>Select Size</label>
+            <div class="size-options" id="size-options">
+              <button type="button" class="size-btn selected" onclick="selectSize('S', this)">S</button>
+              <button type="button" class="size-btn" onclick="selectSize('M', this)">M</button>
+              <button type="button" class="size-btn" onclick="selectSize('L', this)">L</button>
+              <button type="button" class="size-btn" onclick="selectSize('XL', this)">XL</button>
+            </div>
+          </div>
+
+          <!-- Choose Colour -->
+          <div class="input-group">
+            <label>Select Colour</label>
+            <div id="color-options" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              ${productColors.map((color, idx) => `
+                <button
+                  type="button"
+                  class="color-btn"
+                  data-color="${color}"
+                  onclick="selectProductColor('${color}', this)"
+                  style="padding: 8px 14px; border-radius: 8px; border: 1.5px solid ${idx === 0 ? '#c2185b' : '#f3c6d8'}; background: ${idx === 0 ? '#c2185b' : '#ffffff'}; color: ${idx === 0 ? '#ffffff' : '#111827'}; font-weight: 700; cursor: pointer;">
+                  ${color}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Choose Quantity -->
+          <div class="input-group">
+            <label>Select Quantity</label>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(-1, ${prod.price})">-</button>
+              <span id="qty-display" style="font-weight:800; font-size:1.1rem; color:var(--text-black); min-width:24px; text-align:center;">1</span>
+              <button type="button" class="qty-btn" onclick="changeQty(1, ${prod.price})">+</button>
+              <span style="margin-left:auto; font-weight:800; color:var(--dark-pink);" id="item-subtotal-display">
+                Total: R ${prod.price.toFixed(2)}
+              </span>
+            </div>
+          </div>
+          
+          <button class="btn" style="margin-top:10px;" onclick="addToCart('${prod.id}')">
+            <i data-lucide="shopping-bag"></i> Add to Bag
+          </button>
+        </div>
+      </div>
+    `;
+    showView('product-details');
+    lucide.createIcons();
+  }
+
+  function selectSize(size, btnEl) {
+    state.selectedSize = size;
+    document.querySelectorAll('#size-options .size-btn').forEach(b => b.classList.remove('selected'));
+    btnEl.classList.add('selected');
+  }
+
+  function selectProductColor(color, btnEl) {
+    state.selectedColor = color;
+    document.querySelectorAll('#color-options .color-btn').forEach(b => {
+      b.style.background = '#ffffff';
+      b.style.color = '#111827';
+      b.style.borderColor = '#f3c6d8';
+    });
+    if (btnEl) {
+      btnEl.style.background = '#c2185b';
+      btnEl.style.color = '#ffffff';
+      btnEl.style.borderColor = '#c2185b';
+    }
+  }
+
+  function changeQty(delta, unitPrice) {
+    const newQty = state.selectedQty + delta;
+    if (newQty < 1) return;
+    state.selectedQty = newQty;
+    document.getElementById('qty-display').textContent = state.selectedQty;
+    document.getElementById('item-subtotal-display').textContent = `Total: R ${(unitPrice * state.selectedQty).toFixed(2)}`;
+  }
+
+  function addToCart(prodId) {
+    const prod = state.products.find(p => p.id === prodId);
+    if (!prod) return;
+
+    const chosenColor = state.selectedColor || 'Standard';
+
+    const existingIndex = state.cart.findIndex(
+      item => item.id === prod.id && item.size === state.selectedSize && item.color === chosenColor
+    );
+
+    if (existingIndex > -1) {
+      state.cart[existingIndex].qty += state.selectedQty;
+    } else {
+      state.cart.push({
+        id: prod.id,
+        title: prod.title,
+        price: prod.price,
+        size: state.selectedSize,
+        color: chosenColor,
+        qty: state.selectedQty
+      });
+    }
+
+    saveCart();
+    alert(`Added ${state.selectedQty}x ${prod.title} (Size ${state.selectedSize}, Colour: ${chosenColor}) to your bag!`);
+    showView('browse');
+  }
+
+  function removeFromCart(index) {
+    state.cart.splice(index, 1);
+    saveCart();
+    renderCart();
+  }
+
+  function openCart() {
+    showView('cart');
+  }
+
+  function toggleDeliveryFields() {
+    const method = document.getElementById('delivery-method').value;
+    const codeLabel = document.getElementById('paxi-code-label');
+    const codeInput = document.getElementById('paxi-code');
+    const priceLabel = document.getElementById('delivery-price-label');
+
+    if (method === 'Paxi') {
+      codeLabel.textContent = 'Paxi Point Code *';
+      codeInput.placeholder = 'e.g. P1234 (PEP Store Code)';
+      priceLabel.textContent = 'Paxi Package Price (R) *';
+    } else {
+      codeLabel.textContent = 'Courier Address / Area *';
+      codeInput.placeholder = 'Enter your street address / suburb';
+      priceLabel.textContent = 'Courier Fee Price (R) *';
+    }
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cart-items-container');
+    const detailsSection = document.getElementById('buyer-details-section');
+
+    if (state.cart.length === 0) {
+      container.innerHTML = '<p style="color:var(--text-black); font-size:0.95rem;">Your order bag is currently empty.</p>';
+      detailsSection.style.display = 'none';
+      return;
+    }
+
+    detailsSection.style.display = 'block';
+
+    container.innerHTML = state.cart.map((item, idx) => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:12px;">
+        <div>
+          <div class="pink-heading" style="font-size:0.95rem;">${item.title}</div>
+          <div style="color:var(--text-black); font-size:0.82rem; margin-top:2px;">
+            Size: <strong>${item.size}</strong> | Colour: <strong>${item.color || 'Standard'}</strong> | Qty: <strong>${item.qty}</strong> × R ${item.price.toFixed(2)}
+          </div>
+          <div class="pink-heading" style="font-size:0.9rem; margin-top:4px;">
+            Subtotal: R ${(item.price * item.qty).toFixed(2)}
+          </div>
+        </div>
+        <button class="btn-secondary" style="padding:6px 10px; border-color:var(--danger); color:var(--danger);" onclick="removeFromCart(${idx})">
+          <i data-lucide="trash-2" style="width:15px;"></i>
+        </button>
+      </div>
+    `).join('');
+
+    updateGrandTotal();
+    lucide.createIcons();
+  }
+
+  function updateGrandTotal() {
+    const summary = document.getElementById('cart-summary-container');
+    const itemsTotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const deliveryInput = parseFloat(document.getElementById('delivery-price')?.value) || 0;
+    const grandTotal = itemsTotal + deliveryInput;
+    const method = document.getElementById('delivery-method')?.value || 'Paxi';
+
+    summary.innerHTML = `
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem; color:var(--text-black);">
+        <span>Items Total</span>
+        <strong>R ${itemsTotal.toFixed(2)}</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem; color:var(--text-black);">
+        <span>${method} Package Price</span>
+        <strong>R ${deliveryInput.toFixed(2)}</strong>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--border-color); margin:10px 0;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:1.1rem;">
+        <span class="pink-heading">Total Needed to Pay</span>
+        <span class="pink-heading">R ${grandTotal.toFixed(2)}</span>
+      </div>
+      <button class="btn" onclick="submitOrderByEmail()">
+        <i data-lucide="mail"></i> Continue with Order
+      </button>
+    `;
+    lucide.createIcons();
+  }
+
+  function submitOrderByEmail() {
+    const name = document.getElementById('buyer-name').value.trim();
+    const phone = document.getElementById('buyer-phone').value.trim();
+    const method = document.getElementById('delivery-method').value;
+    const paxiCode = document.getElementById('paxi-code').value.trim();
+    const deliveryPrice = parseFloat(document.getElementById('delivery-price').value);
+
+    if (!name || !phone || !paxiCode || isNaN(deliveryPrice) || deliveryPrice < 0) {
+      alert('Please fill in your Name, Contact Number, Paxi/Delivery Code, and Package Price first.');
+      return;
+    }
+
+    const itemsTotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const grandTotal = itemsTotal + deliveryPrice;
+
+    const confirmOrder = confirm(
+      `Total to pay: R ${grandTotal.toFixed(2)}\n\nDo you want to continue with this order and send your order details via email to receive payment account details?`
+    );
+
+    if (!confirmOrder) return;
+
+    const itemsListText = state.cart.map(
+      item => `- ${item.title} | Size: ${item.size} | Colour: ${item.color || 'Standard'} | Qty: ${item.qty} | R ${(item.price * item.qty).toFixed(2)}`
+    ).join('\n');
+
+    const subject = encodeURIComponent(`New Order - Pink Girl Inspo (${name})`);
+    const body = encodeURIComponent(
+      `Hi Pink Girl Inspo,\n\n` +
+      `I would like to place the following order. Please send me your account details to make payment.\n\n` +
+      `--- BUYER DETAILS ---\n` +
+      `Name: ${name}\n` +
+      `Contact Number: ${phone}\n` +
+      `Delivery Method: ${method}\n` +
+      `${method === 'Paxi' ? 'Paxi Code' : 'Courier Address'}: ${paxiCode}\n\n` +
+      `--- ORDER ITEMS ---\n` +
+      `${itemsListText}\n\n` +
+      `--- TOTAL ---\n` +
+      `Items Subtotal: R ${itemsTotal.toFixed(2)}\n` +
+      `${method} Price: R ${deliveryPrice.toFixed(2)}\n` +
+      `TOTAL TO PAY: R ${grandTotal.toFixed(2)}\n`
+    );
+
+    // Clear cart after confirming
+    state.cart = [];
+    saveCart();
+
+    // Opens buyer's default email app pre-filled with the order
+    window.location.href = `mailto:${SELLER_EMAILS.join(",")}?subject=${subject}&body=${body}`;
+    showView('browse');
+  }
+
+  // Init
+  window.addEventListener('DOMContentLoaded', () => {
+    updateCartBadge();
+    renderProducts();
+    lucide.createIcons();
+  });
+</script>
+</body>
+</html>
